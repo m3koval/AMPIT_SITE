@@ -4,7 +4,7 @@ import json,re,unittest
 from pathlib import Path
 from bs4 import BeautifulSoup
 R=Path(__file__).resolve().parents[1]
-SLUGS=['ai-phishing-business-verification-habits','bank-payment-delays-november-16-2026-business-checklist','charlotte-business-email-spf-dkim-dmarc','cyber-insurance-requirements-small-business','faa-ground-stop-november-2026-weekend-business-continuity','in-house-it-vs-managed-it','local-admin-rights-small-business-risk','managed-it-cost-charlotte','microsoft-365-outage-november-2026-business-recovery','microsoft-365-security-basics-charlotte-firms','predictable-managed-it-vs-break-fix','quickbooks-multi-user-office-setup','small-business-ai-start-safely','visa-vendor-incident-jpmorgan-claims-business-response','wisp-for-tax-and-accounting-firms','your-team-is-already-using-ai']
+SLUGS=['ai-phishing-business-verification-habits','bank-payment-delays-november-16-2026-business-checklist','charlotte-business-email-spf-dkim-dmarc','cyber-insurance-requirements-small-business','faa-ground-stop-november-2026-weekend-business-continuity','in-house-it-vs-managed-it','local-admin-rights-small-business-risk','managed-it-cost-charlotte','microsoft-365-outage-november-2026-business-recovery','microsoft-365-security-basics-charlotte-firms','predictable-managed-it-vs-break-fix','quickbooks-multi-user-office-setup','small-business-ai-start-safely','visa-vendor-incident-jpmorgan-claims-business-response','wisp-for-tax-and-accounting-firms','your-team-is-already-using-ai','signs-business-outgrew-it-setup','small-business-backup-restore-test']
 REQUIRED={
 SLUGS[0]:['independent of the suspicious account','revoke sessions','MFA methods','does not detect every phishing'],
 SLUGS[1]:['Only the authorized payment owner','6:10 p.m. EST','CNN'],
@@ -21,11 +21,13 @@ SLUGS[11]:['licensed user limits','Single-User versus Multi-User','authoritative
 SLUGS[12]:['low-sensitivity','factual errors','not a completed governance assessment'],
 SLUGS[13]:['does not retrieve existing copies','retention/deletion','11:46 AM EST'],
 SLUGS[14]:['unauthorized acquisition','after discovering','key was accessed','reliable evidence','314.4(b)(1)','regularly monitoring'],
-SLUGS[15]:['February 10, 2026','February 17','off by default','required-by-law','covered entity or business associate','unauthorized staff']}
+SLUGS[15]:['February 10, 2026','February 17','off by default','required-by-law','covered entity or business associate','unauthorized staff'],
+SLUGS[16]:["owner or office manager", "not always mean", "one-time projects", "co-managed"],
+SLUGS[17]:["offline, encrypted backups", "shared responsibility model", "File sync is not the same as backup", "one-time projects"]}
 class Editorial(unittest.TestCase):
  def setUp(self):self.pages={k:BeautifulSoup((R/'blog'/(k+'.html')).read_text(),'html.parser') for k in SLUGS}
  def test_all_findings_have_required_controls(self):
-  self.assertEqual(len(self.pages),16)
+  self.assertEqual(len(self.pages),18)
   for k,needles in REQUIRED.items():
    text=self.pages[k].get_text(' ',strip=True)
    for n in needles:self.assertIn(n,text,(k,n))
