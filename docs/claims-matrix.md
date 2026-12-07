@@ -76,6 +76,23 @@ Public references are linked, not represented as new case studies or endorsement
 | Better | Tailored quote; ideal 10–40 users | Firms that need stronger security, documentation, and planning cadence | 12-month standard managed IT agreement | 24/7 automated remote monitoring for covered systems | Mon–Fri 7 AM–6 PM ET | Priority support language allowed if included in plan copy; no 1-hour emergency SLA claim unless contract says it |
 | Best | Tailored quote; ideal 15–50 users | Firms that need highest-touch support, strategic planning, and faster emergency response | 12-month standard managed IT agreement | 24/7 automated remote monitoring for covered systems | Mon–Fri 7 AM–6 PM ET | 1-hour emergency response SLA for covered urgent issues |
 
+## Fractional IT (approved 2026-12-07)
+
+Mikhail chose to publish all three fractional options on /fractional-it/ so small offices can pick for themselves. These are the only public service prices on the site. Managed IT plans (Essential, Better, Best) stay tailored quote; never publish an Essential price.
+
+| Option | Price | Terms |
+|---|---|---|
+| Office Plan | $73 per person per month; 3-person minimum (3 people = $219 a month) | Month to month, cancel with 30 days notice. Everyday support by phone, remote and on-site. No hourly bills for everyday support. |
+| Prepaid Hours | $1,250 for 10 hours ($125 an hour) | Use within 12 months. Remote or on-site. Client can see time used. Top up anytime. |
+| Pay As You Go | $150 an hour | Remote in 15-minute steps; on-site 1-hour minimum. Quote before bigger jobs. |
+
+Terms that must stay true wherever these options appear:
+- Pure tech support: hardware, software and licenses are not included.
+- Larger projects (office moves, new networks) are quoted before work starts.
+- Support hours Mon–Fri 7 AM–6 PM ET. No after-hours or 24/7 claim, no response-time SLA.
+- On-site visits in the Charlotte area.
+- Fit: offices of 1 to 15 people. At 5+ people wanting security, monitoring and planning, point to managed IT plans.
+
 ## Canonical support/monitoring copy
 
 Use this short version anywhere space is tight:
