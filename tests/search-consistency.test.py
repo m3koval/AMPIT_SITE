@@ -24,9 +24,6 @@ class SearchConsistency(unittest.TestCase):
             'cybersecurity/index.html': {'$120,000', '$120k'},
             'industries/other-industries/index.html': {'$120,000'},
             'blog/your-team-is-already-using-ai.html': {'$20', '$20–$200'},
-            # Fractional IT prices are public by owner decision (2026-12-07); see docs/claims-matrix.md.
-            'fractional-it/index.html': {'$73', '$219', '$1,250', '$125', '$150'},
-            'llms.txt': {'$73', '$1,250', '$150'},
         }
         for path in list(ROOT.rglob('*.html')) + [ROOT / 'llms.txt', ROOT / 'api/mcp.js']:
             name = str(path.relative_to(ROOT))

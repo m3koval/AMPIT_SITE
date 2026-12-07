@@ -78,9 +78,9 @@ Public references are linked, not represented as new case studies or endorsement
 
 ## Fractional IT (approved 2026-12-07)
 
-Mikhail chose to publish all three fractional options on /fractional-it/ so small offices can pick for themselves. These are the only public service prices on the site. Managed IT plans (Essential, Better, Best) stay tailored quote; never publish an Essential price.
+All three options are listed on /fractional-it/ so small offices know what's available, but **prices are not published on the site** (Mikhail, 2026-12-07). The page describes how each option is billed (monthly per person, a 10-hour block, hourly) and says costs are explained on a free 15-minute call. The prices below are for quotes, the printed flyer and conversations only. Managed IT plans (Essential, Better, Best) also stay tailored quote; never publish an Essential price.
 
-| Option | Price | Terms |
+| Option | Price (not on site) | Terms |
 |---|---|---|
 | Office Plan | $73 per person per month; 3-person minimum (3 people = $219 a month) | Month to month, cancel with 30 days notice. Everyday support by phone, remote and on-site. No hourly bills for everyday support. |
 | Prepaid Hours | $1,250 for 10 hours ($125 an hour) | Use within 12 months. Remote or on-site. Client can see time used. Top up anytime. |
