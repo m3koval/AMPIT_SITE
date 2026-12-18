@@ -11,7 +11,7 @@ IG = 'https://www.instagram.com/ampit.clt/'
 
 def source_html():
     return [p for p in ROOT.rglob('*.html')
-            if not {'dist', 'node_modules', '.git'} & set(p.relative_to(ROOT).parts)]
+            if not {'dist', 'node_modules', '.git', '.vercel'} & set(p.relative_to(ROOT).parts)]
 
 def soup(path):
     return BeautifulSoup((ROOT / path).read_text(), 'html.parser')
