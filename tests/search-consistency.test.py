@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.ampitsolutions.com'
 IG = 'https://www.instagram.com/ampit.clt/'
 
+def source_html():
+    return [p for p in ROOT.rglob('*.html')
+            if not {'dist', 'node_modules', '.git'} & set(p.relative_to(ROOT).parts)]
+
 def soup(path):
     return BeautifulSoup((ROOT / path).read_text(), 'html.parser')
 
@@ -25,7 +29,7 @@ class SearchConsistency(unittest.TestCase):
             'industries/other-industries/index.html': {'$120,000'},
             'blog/your-team-is-already-using-ai.html': {'$20', '$20–$200'},
         }
-        for path in list(ROOT.rglob('*.html')) + [ROOT / 'llms.txt', ROOT / 'api/mcp.js']:
+        for path in source_html() + [ROOT / 'llms.txt', ROOT / 'api/mcp.js']:
             name = str(path.relative_to(ROOT))
             content = path.read_text()
             with self.subTest(page=name):
@@ -46,7 +50,7 @@ class SearchConsistency(unittest.TestCase):
                         check_prices(data)
 
     def test_quote_based_wording(self):
-        paths = list(ROOT.rglob('*.html')) + list((ROOT / 'docs').glob('*.md'))
+        paths = source_html() + list((ROOT / 'docs').glob('*.md'))
         paths += [ROOT / 'llms.txt', ROOT / 'api/mcp.js', ROOT / 'scripts/sync-search-plans.py']
         forbidden = re.compile(
             r'published (?:per-user |monthly |IT )*(?:prices|pricing|rates)|'
@@ -64,7 +68,7 @@ class SearchConsistency(unittest.TestCase):
         self.assertNotIn('$', fit.get_text())
 
     def test_all_jsonld_parses(self):
-        for path in ROOT.rglob('*.html'):
+        for path in source_html():
             with self.subTest(page=str(path.relative_to(ROOT))):
                 schemas(soup(path))
 
@@ -93,7 +97,7 @@ class SearchConsistency(unittest.TestCase):
         self.assertNotIn('Unlimited remote and on-site support', llms)
 
     def test_verified_profile_connected(self):
-        for path in ROOT.rglob('*.html'):
+        for path in source_html():
             page = soup(path)
             if page.select_one('ul.footer-links'):
                 with self.subTest(page=str(path.relative_to(ROOT))):
@@ -107,7 +111,7 @@ class SearchConsistency(unittest.TestCase):
         self.assertEqual(about['sameAs'], home['sameAs'])
         self.assertIn(IG, home['sameAs'])
         self.assertIn('https://www.facebook.com/people/Amp-It/61565270488911/', home['sameAs'])
-        for path in ROOT.rglob('*.html'):
+        for path in source_html():
             page = soup(path)
             if page.select_one('ul.footer-links'):
                 self.assertEqual(len(page.select('ul.footer-links a[href="https://www.facebook.com/people/Amp-It/61565270488911/"]')), 1)

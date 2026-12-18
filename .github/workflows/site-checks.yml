@@ -21,6 +21,7 @@ jobs:
       - run: python tests/search-consistency.test.py
       - run: python tests/blog-editorial.test.py
       - run: python scripts/sync-search-plans.py --check
+      - run: python tests/public-build.test.py
       - run: git diff --check
   indexnow:
     # Tells Bing (and other IndexNow engines) about site pages after each push to main.

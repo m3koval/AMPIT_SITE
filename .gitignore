@@ -10,3 +10,5 @@ section-*.png
 polished-*.png
 crop-*.png
 node_modules/
+dist/
+__pycache__/

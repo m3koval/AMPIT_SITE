@@ -134,7 +134,7 @@ test('Google Ads Contact conversion is reserved for completed bookings', () => {
 
   function collectHtml(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === '.git') continue;
+      if (['.git', 'dist', 'node_modules'].includes(entry.name)) continue;
       const target = path.join(dir, entry.name);
       if (entry.isDirectory()) collectHtml(target);
       else if (entry.name.endsWith('.html')) htmlFiles.push(target);
@@ -176,7 +176,7 @@ test('every public HTML page loads one Google Ads base tag and privacy discloses
 
   function collectHtml(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === '.git') continue;
+      if (['.git', 'dist', 'node_modules'].includes(entry.name)) continue;
       const target = path.join(dir, entry.name);
       if (entry.isDirectory()) collectHtml(target);
       else if (entry.name.endsWith('.html')) htmlFiles.push(target);
