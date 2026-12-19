@@ -1,4 +1,6 @@
 {
+  "buildCommand": "python3 scripts/build_dist.py",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
     { "source": "/blog/flat-rate-managed-it-vs-break-fix", "destination": "/blog/predictable-managed-it-vs-break-fix", "permanent": true }
